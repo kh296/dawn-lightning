@@ -345,6 +345,7 @@ elif [[ "Zenith" == "${SYSTEM}" ]]; then
     # uv gives installation error:
     # error: Failed to install: rocm_sdk_core-7.14.0-py3-none-linux_x86_64.whl (rocm-sdk-core==7.14.0)
     # cause: The wheel is invalid: Invalid entry point name in [console_scripts]: "amdclang++"
+    TORCH_INSTALL="python -m pip install"
 fi
 CMDS=(
     "python -m pip install --upgrade pip"
