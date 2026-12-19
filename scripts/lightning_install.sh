@@ -332,6 +332,7 @@ fi
 echo "Installing packages:"
 OPTS=""
 TORCH="torch torchvision"
+TORCH_INSTALL="uv pip install"
 if [[ "Dawn" == "${SYSTEM}" ]]; then
     OPTS=" --index-url https://download.pytorch.org/whl/xpu"
     TORCH="torch==2.13.0 torchvision==0.28.0"
@@ -341,11 +342,14 @@ elif [[ "Zenith" == "${SYSTEM}" ]]; then
     OPTS=" --index-url https://repo.amd.com/rocm/whl-multi-arch/"
     TORCH="torch[device-gfx950]==2.12.0+rocm7.14.0\
  torchvision[device-gfx950]==0.27.0+rocm7.14.0"
+    # uv gives installation error:
+    # error: Failed to install: rocm_sdk_core-7.14.0-py3-none-linux_x86_64.whl (rocm-sdk-core==7.14.0)
+    # cause: The wheel is invalid: Invalid entry point name in [console_scripts]: "amdclang++"
 fi
 CMDS=(
     "python -m pip install --upgrade pip"
     "python -m pip install uv"
-    "uv pip install${OPTS} ${TORCH}"
+    "${TORCH_INSTALL} ${OPTS} ${TORCH}"
     "uv pip install lightning[extra] litmodels"
 )
 if [[ "Dawn" == "${SYSTEM}" ]]; then
